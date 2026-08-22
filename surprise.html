@@ -4,7 +4,6 @@
 <head>
 	<meta charset="utf-8">
 	<title>Happy Birthday!</title>
-	<!-- MOBILE PAR AUTOMATIC DESKTOP VIEW KE LIYE YE LINE ADD KI HAI -->
 	<meta name="viewport" content="width=1200">
 	<link rel="icon" type="image/x-icon" href="https://cdn.jsdelivr.net/gh/sun0225SUN/photos/img/20210715233345.png">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
@@ -92,7 +91,6 @@
 			bgAudio.muted = !volumeCheckbox.checked;
 			bgAudio.play().catch(e => console.log('Audio Blocked:', e));
 
-			// INSTANTLY HIDE BUTTON, SOUND ICON, AND MADE BY TEXT
 			startBtnOverlay.style.display = 'none';
 			document.querySelector('.creator-tag').style.display = 'none';
 			document.querySelector('.volume-label').style.display = 'none';
@@ -150,7 +148,6 @@
 				S.Drawing.init('.canvas');
 				document.body.classList.add('body--ready');
 
-				// LINK GENERATOR WALA DATA YAHAN CATCH HOGA
 				let line1 = "3|2|1";                         
 				let line2 = "Happy|BIRTHDAY|TO|YOU";         
 				let line3 = "MY|DEAR|FRIEND";                
@@ -196,7 +193,22 @@
 			function timedAction(fn, delay) { clearInterval(interval); fn(); interval = setInterval(function () { fn(); }, delay); }
 			function performAction(value) {
 				var current; sequence = typeof (value) === 'object' ? value : sequence.concat(value.split('|'));
-				timedAction(function () { current = sequence.shift(); if (current !== undefined) { sequence.push(current); S.Shape.switchShape(S.ShapeBuilder.letter(current)); } }, 2000);
+				timedAction(function () {
+					current = sequence.shift();
+					if (current !== undefined) {
+						S.Shape.switchShape(S.ShapeBuilder.letter(current));
+					} else {
+						// SEQUENCE KHATAM HONE PAR FADE OUT HO KAR WAPAS REFRESH/START PAGE PAR JAYEGA
+						clearInterval(interval);
+						setTimeout(() => {
+							document.body.style.transition = "opacity 1.5s ease";
+							document.body.style.opacity = "0";
+							setTimeout(() => {
+								window.location.reload(); // Wapas shuru wale page par le jayega
+							}, 1500);
+						}, 2000);
+					}
+				}, 2000);
 			}
 			return { simulate: function (action) { performAction(action); } }
 		}());
