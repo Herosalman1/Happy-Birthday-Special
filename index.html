@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Link Generator Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { 
+            background-color: #1a222c; 
+            color: #ffffff; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        
+        .container { 
+            background: #24303f; 
+            padding: 35px 30px; 
+            border-radius: 16px; 
+            width: 100%; 
+            max-width: 650px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4); 
+            border: 1px solid #334155;
+        }
+        
+        h2 { 
+            text-align: center; 
+            color: #f1c40f; 
+            margin-bottom: 30px; 
+            font-weight: 700; 
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 500; 
+            color: #94a3b8; 
+            font-size: 0.85rem; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* GRID SYSTEM */
+        .grid-row {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .grid-row input { 
+            flex: 1; 
+            width: 100%; 
+            padding: 12px 15px; 
+            border-radius: 8px; 
+            border: 1px solid #3c5065; 
+            background: #1a222c; 
+            color: #ffffff; 
+            font-size: 0.95rem; 
+            outline: none; 
+            transition: all 0.3s ease;
+        }
+        
+        .grid-row input:focus { 
+            border-color: #f1c40f; 
+            box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.15);
+        }
+
+        .help-text { 
+            font-size: 0.75rem; 
+            color: #64748b; 
+            margin-top: 5px; 
+            display: block; 
+        }
+        
+        .main-gen-btn { 
+            width: 100%; 
+            background: linear-gradient(135deg, #f1c40f, #f39c12); 
+            border: none; 
+            padding: 15px; 
+            border-radius: 8px; 
+            color: #1a222c; 
+            font-weight: 700; 
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            margin-top: 15px; 
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+        }
+        
+        .main-gen-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
+        }
+        
+        .main-gen-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* NEW RESULT BOX UI */
+        .result-box { 
+            display: none; 
+            background: #1a222c; 
+            padding: 25px 20px; 
+            border-radius: 12px; 
+            margin-top: 25px; 
+            border: 2px dashed #d95a68;
+            text-align: center;
+        }
+        
+        .result-title { 
+            font-size: 1.2rem; 
+            color: #d95a68;
+            margin-bottom: 20px; 
+            font-weight: 700; 
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .copy-btn {
+            background: #f06b7a; /* Pinkish red from your photo */
+        }
+
+        .copy-btn:hover {
+            background: #d95a68;
+            transform: translateY(-2px);
+        }
+
+        .preview-btn {
+            background: #f06b7a; /* Pinkish red from your photo */
+        }
+
+        .preview-btn:hover {
+            background: #d95a68;
+            transform: translateY(-2px);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .grid-row { flex-wrap: wrap; }
+            .grid-row input { min-width: 45%; }
+            .action-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🎉 Birthday Link Generator</h2>
+        
+        <!-- Line 1: 3 Column Grid -->
+        <div class="input-group">
+            <label>Line 1 (Countdown)</label>
+            <div class="grid-row">
+                <input type="text" id="l1_1" value="3" placeholder="Word 1">
+                <input type="text" id="l1_2" value="2" placeholder="Word 2">
+                <input type="text" id="l1_3" value="1" placeholder="Word 3">
+            </div>
+        </div>
+        
+        <!-- Line 2: 4 Column Grid -->
+        <div class="input-group">
+            <label>Line 2 (Wish)</label>
+            <div class="grid-row">
+                <input type="text" id="l2_1" value="Happy" placeholder="Word 1">
+                <input type="text" id="l2_2" value="BIRTHDAY" placeholder="Word 2">
+                <input type="text" id="l2_3" value="TO" placeholder="Word 3">
+                <input type="text" id="l2_4" value="YOU" placeholder="Word 4">
+            </div>
+        </div>
+        
+        <!-- Line 3: 3 Column Grid -->
+        <div class="input-group">
+            <label>Line 3 (Relation)</label>
+            <div class="grid-row">
+                <input type="text" id="l3_1" value="MY" placeholder="Word 1">
+                <input type="text" id="l3_2" value="DEAR" placeholder="Word 2">
+                <input type="text" id="l3_3" value="FRIEND" placeholder="Word 3">
+            </div>
+        </div>
+        
+        <!-- Line 4: 1 Column Grid (Name) -->
+        <div class="input-group">
+            <label>Line 4 (Name)</label>
+            <div class="grid-row">
+                <input type="text" id="l4_1" value="SALMAN" placeholder="Enter Name Here">
+            </div>
+            <span class="help-text">Jiska birthday hai uska naam yahan likhein</span>
+        </div>
+        
+        <!-- Line 5: 2 Column Grid -->
+        <div class="input-group">
+            <label>Line 5 (Extra Message)</label>
+            <div class="grid-row">
+                <input type="text" id="l5_1" value="Enjoy Ur Day" placeholder="Message 1">
+                <input type="text" id="l5_2" value="Re-Again" placeholder="Message 2">
+            </div>
+        </div>
+        
+        <!-- Line 6: 2 Column Grid -->
+        <div class="input-group">
+            <label>Line 6 (Ending)</label>
+            <div class="grid-row">
+                <input type="text" id="l6_1" value="Happiestttttt" placeholder="End 1">
+                <input type="text" id="l6_2" value="Birthday" placeholder="End 2">
+            </div>
+        </div>
+        
+        <button class="main-gen-btn" onclick="generateLink()">Generate Link 🔗</button>
+
+        <!-- RESULT BOX UI -->
+        <div id="resultBox" class="result-box">
+            <div class="result-title">Link Generated! 🎉</div>
+            
+            <!-- Hidden Input to store the generated URL safely -->
+            <input type="hidden" id="hiddenUrl">
+            
+            <div class="action-buttons">
+                <button class="action-btn copy-btn" id="copyBtn" onclick="copyLink()">Copy Link 📋</button>
+                <button class="action-btn preview-btn" onclick="previewLink()">Click To Preview 🔍</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function combineWords(ids) {
+            let words = [];
+            for (let i = 0; i < ids.length; i++) {
+                let val = document.getElementById(ids[i]).value.trim();
+                if (val !== "") {
+                    words.push(val);
+                }
+            }
+            return words.join('|');
+        }
+
+        function generateLink() {
+            const payload = {
+                l1: combineWords(['l1_1', 'l1_2', 'l1_3']),
+                l2: combineWords(['l2_1', 'l2_2', 'l2_3', 'l2_4']),
+                l3: combineWords(['l3_1', 'l3_2', 'l3_3']),
+                l4: combineWords(['l4_1']),
+                l5: combineWords(['l5_1', 'l5_2']),
+                l6: combineWords(['l6_1', 'l6_2'])
+            };
+            
+            const encodedData = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+            
+            let baseUrl = window.location.href.split('?')[0];
+            baseUrl = baseUrl.replace('index.html', '');
+            if(!baseUrl.endsWith('/')) baseUrl += '/';
+            
+            const finalLink = `${baseUrl}surprise.html?d=${encodedData}`;
+            
+            // Save link silently in hidden input
+            document.getElementById('hiddenUrl').value = finalLink;
+            
+            // Show only the buttons UI
+            document.getElementById('resultBox').style.display = 'block';
+            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyLink() {
+            const linkText = document.getElementById('hiddenUrl').value;
+            navigator.clipboard.writeText(linkText).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.innerHTML;
+                
+                // Show success animation
+                copyBtn.innerHTML = "Copied! ✔";
+                copyBtn.style.background = "#2ecc71"; // Green color
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = "#f06b7a"; // Back to original color
+                }, 2000);
+            });
+        }
+
+        function previewLink() {
+            const linkText = document.getElementById('hiddenUrl').value;
+            if(linkText) {
+                window.open(linkText, '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
