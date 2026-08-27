@@ -37,9 +37,7 @@
             letter-spacing: 0.5px;
         }
         
-        .input-group {
-            margin-bottom: 20px;
-        }
+        .input-group { margin-bottom: 20px; }
 
         label { 
             display: block; 
@@ -51,11 +49,7 @@
             letter-spacing: 0.5px;
         }
         
-        /* GRID SYSTEM */
-        .grid-row {
-            display: flex;
-            gap: 10px;
-        }
+        .grid-row { display: flex; gap: 10px; }
         
         .grid-row input { 
             flex: 1; 
@@ -101,12 +95,7 @@
             transform: translateY(-2px); 
             box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
         }
-        
-        .main-gen-btn:active {
-            transform: translateY(1px);
-        }
 
-        /* NEW RESULT BOX UI */
         .result-box { 
             display: none; 
             background: #1a222c; 
@@ -124,11 +113,7 @@
             font-weight: 700; 
         }
         
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
+        .action-buttons { display: flex; gap: 15px; justify-content: center; }
 
         .action-btn {
             flex: 1;
@@ -143,25 +128,9 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
-        .copy-btn {
-            background: #f06b7a; /* Pinkish red from your photo */
-        }
-
-        .copy-btn:hover {
-            background: #d95a68;
-            transform: translateY(-2px);
-        }
-
-        .preview-btn {
-            background: #f06b7a; /* Pinkish red from your photo */
-        }
-
-        .preview-btn:hover {
-            background: #d95a68;
-            transform: translateY(-2px);
-        }
+        .copy-btn, .preview-btn { background: #f06b7a; }
+        .copy-btn:hover, .preview-btn:hover { background: #d95a68; transform: translateY(-2px); }
         
-        /* Mobile Responsiveness */
         @media (max-width: 480px) {
             .grid-row { flex-wrap: wrap; }
             .grid-row input { min-width: 45%; }
@@ -174,7 +143,6 @@
     <div class="container">
         <h2>🎉 Birthday Link Generator</h2>
         
-        <!-- Line 1: 3 Column Grid -->
         <div class="input-group">
             <label>Line 1 (Countdown)</label>
             <div class="grid-row">
@@ -184,7 +152,6 @@
             </div>
         </div>
         
-        <!-- Line 2: 4 Column Grid -->
         <div class="input-group">
             <label>Line 2 (Wish)</label>
             <div class="grid-row">
@@ -195,7 +162,6 @@
             </div>
         </div>
         
-        <!-- Line 3: 3 Column Grid -->
         <div class="input-group">
             <label>Line 3 (Relation)</label>
             <div class="grid-row">
@@ -205,7 +171,6 @@
             </div>
         </div>
         
-        <!-- Line 4: 1 Column Grid (Name) -->
         <div class="input-group">
             <label>Line 4 (Name)</label>
             <div class="grid-row">
@@ -214,7 +179,6 @@
             <span class="help-text">Jiska birthday hai uska naam yahan likhein</span>
         </div>
         
-        <!-- Line 5: 2 Column Grid -->
         <div class="input-group">
             <label>Line 5 (Extra Message)</label>
             <div class="grid-row">
@@ -223,7 +187,6 @@
             </div>
         </div>
         
-        <!-- Line 6: 2 Column Grid -->
         <div class="input-group">
             <label>Line 6 (Ending)</label>
             <div class="grid-row">
@@ -234,56 +197,63 @@
         
         <button class="main-gen-btn" onclick="generateLink()">Generate Link 🔗</button>
 
-        <!-- RESULT BOX UI -->
         <div id="resultBox" class="result-box">
-            <div class="result-title">Link Generated! 🎉</div>
-            
-            <!-- Hidden Input to store the generated URL safely -->
+            <div class="result-title">Link Generated! ✨</div>
             <input type="hidden" id="hiddenUrl">
-            
             <div class="action-buttons">
                 <button class="action-btn copy-btn" id="copyBtn" onclick="copyLink()">Copy Link 📋</button>
-                <button class="action-btn preview-btn" onclick="previewLink()">Click To Preview 🔍</button>
+                <button class="action-btn preview-btn" onclick="previewLink()">Click To Preview 👁️</button>
             </div>
         </div>
     </div>
 
     <script>
-        function combineWords(ids) {
+        function getLineText(ids) {
             let words = [];
             for (let i = 0; i < ids.length; i++) {
-                let val = document.getElementById(ids[i]).value.trim();
-                if (val !== "") {
-                    words.push(val);
+                let el = document.getElementById(ids[i]);
+                if (el && el.value.trim() !== "") {
+                    words.push(el.value.trim());
                 }
             }
             return words.join('|');
         }
 
         function generateLink() {
-            const payload = {
-                l1: combineWords(['l1_1', 'l1_2', 'l1_3']),
-                l2: combineWords(['l2_1', 'l2_2', 'l2_3', 'l2_4']),
-                l3: combineWords(['l3_1', 'l3_2', 'l3_3']),
-                l4: combineWords(['l4_1']),
-                l5: combineWords(['l5_1', 'l5_2']),
-                l6: combineWords(['l6_1', 'l6_2'])
-            };
-            
-            const encodedData = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-            
-            let baseUrl = window.location.href.split('?')[0];
-            baseUrl = baseUrl.replace('index.html', '');
-            if(!baseUrl.endsWith('/')) baseUrl += '/';
-            
-            const finalLink = `${baseUrl}surprise.html?d=${encodedData}`;
-            
-            // Save link silently in hidden input
-            document.getElementById('hiddenUrl').value = finalLink;
-            
-            // Show only the buttons UI
-            document.getElementById('resultBox').style.display = 'block';
-            document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+            try {
+                const payload = {
+                    l1: getLineText(['l1_1', 'l1_2', 'l1_3']),
+                    l2: getLineText(['l2_1', 'l2_2', 'l2_3', 'l2_4']),
+                    l3: getLineText(['l3_1', 'l3_2', 'l3_3']),
+                    l4: getLineText(['l4_1']),
+                    l5: getLineText(['l5_1', 'l5_2']),
+                    l6: getLineText(['l6_1', 'l6_2'])
+                };
+                
+                const shortKey = 'bday_part_' + Math.floor(Math.random() * 90000 + 10000);
+                
+                // localStorage save attempt (Safe Mode)
+                localStorage.setItem(shortKey, JSON.stringify(payload));
+                
+                // Smart Base URL Finder (agar file ka naam index_7 hai toh bhi chalega)
+                let currentPath = window.location.href.split('?')[0];
+                let baseUrl = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+                
+                const finalLink = `${baseUrl}surprise.html?key=${shortKey}`;
+                
+                document.getElementById('hiddenUrl').value = finalLink;
+                document.getElementById('resultBox').style.display = 'block';
+                document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+
+            } catch(e) {
+                // Agar local PC par cookies/storage block ho toh alert dega
+                alert("Offline Mode Error: Aapka browser local desktop par data save karne se rok raha hai. Result box dikhega par preview GitHub par hi 100% chalega.");
+                console.error("Storage Error: ", e);
+                
+                // Result box fir bhi dikhayenge taaki button fail na lage
+                document.getElementById('hiddenUrl').value = "Please upload to GitHub to test fully.";
+                document.getElementById('resultBox').style.display = 'block';
+            }
         }
 
         function copyLink() {
@@ -291,22 +261,21 @@
             navigator.clipboard.writeText(linkText).then(() => {
                 const copyBtn = document.getElementById('copyBtn');
                 const originalText = copyBtn.innerHTML;
-                
-                // Show success animation
-                copyBtn.innerHTML = "Copied! ✔";
-                copyBtn.style.background = "#2ecc71"; // Green color
-                
+                copyBtn.innerHTML = "Copied! ✅";
+                copyBtn.style.background = "#2ecc71";
                 setTimeout(() => {
                     copyBtn.innerHTML = originalText;
-                    copyBtn.style.background = "#f06b7a"; // Back to original color
+                    copyBtn.style.background = "#f06b7a";
                 }, 2000);
             });
         }
 
         function previewLink() {
             const linkText = document.getElementById('hiddenUrl').value;
-            if(linkText) {
+            if(linkText && linkText.includes('surprise.html')) {
                 window.open(linkText, '_blank');
+            } else {
+                alert("Bhai offline testing me restricted hai, isko GitHub par daal ke chalaiye!");
             }
         }
     </script>
