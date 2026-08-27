@@ -11,9 +11,12 @@
 
 	<style>
 		*, *:after, *:before { box-sizing: border-box; margin: 0; padding: 0; }
-		html, body { margin: 0px; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Avenir', Helvetica, sans-serif; }
+		html, body { 
+            margin: 0px; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Avenir', Helvetica, sans-serif; 
+            /* Text selection aur copy block karne ke liye */
+            -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+        }
 
-		/* ---- START SCREEN UI ---- */
 		#start-screen {
 			position: fixed; top: 0; left: 0; width: 100%; height: 100%;
 			background: radial-gradient(circle at center, #a5599b 0%, #a5599b 100%); 
@@ -59,6 +62,16 @@
 </head>
 
 <body>
+	<!-- Security Script: Right Click & Inspect Block -->
+	<script>
+		document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+		document.addEventListener('keydown', function(e) {
+			if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+			if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c' || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) { e.preventDefault(); return false; }
+			if (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.keyCode === 85)) { e.preventDefault(); return false; }
+		});
+	</script>
+
 	<audio id="bgMusic" loop>
 		<source src="https://res.cloudinary.com/qvbwofki/video/upload/v1787417975/Happy_Birthday___Disco_Singh___Diljit_Dosanjh___Surveen_Chawla___Latest_Punjabi_Songs_2024_3_151.mp3" type="audio/mp3">
 	</audio>
@@ -141,7 +154,7 @@
 		initVars(); frame();
 	</script>
 
-	<!-- Particle Text & Clean Loop Script -->
+	<!-- Particle Text & Clean Loop Script with Safe LocalStorage Key Support -->
 	<script>
 		var S = {
 			init: function () {
@@ -155,19 +168,23 @@
 				let line5 = "Enjoy Ur Day|Re-Again";         
 				let line6 = "Happiestttttt|Birthday"; 
 
+				// Safe localStorage fetching
 				const urlParams = new URLSearchParams(window.location.search);
-				const dataParam = urlParams.get('d');
-				if(dataParam) {
-					try {
-						const decoded = JSON.parse(decodeURIComponent(escape(atob(dataParam))));
-						if(decoded.l1) line1 = decoded.l1;
-						if(decoded.l2) line2 = decoded.l2;
-						if(decoded.l3) line3 = decoded.l3;
-						if(decoded.l4) line4 = decoded.l4;
-						if(decoded.l5) line5 = decoded.l5;
-						if(decoded.l6) line6 = decoded.l6;
-					} catch(e) { console.error("URL decoding failed"); }
-				}       
+				const shortKey = urlParams.get('key');
+				
+				try {
+                    if(shortKey && localStorage.getItem(shortKey)) {
+                        const decoded = JSON.parse(localStorage.getItem(shortKey));
+                        if(decoded.l1) line1 = decoded.l1;
+                        if(decoded.l2) line2 = decoded.l2;
+                        if(decoded.l3) line3 = decoded.l3;
+                        if(decoded.l4) line4 = decoded.l4;
+                        if(decoded.l5) line5 = decoded.l5;
+                        if(decoded.l6) line6 = decoded.l6;
+                    }
+                } catch(e) { 
+                    console.warn("Local storage fetch bypassed (Offline Mode)"); 
+                }       
 
 				var sequenceText = line1 + "|" + line2 + "|" + line3 + "|" + line4 + "|" + line5 + "|" + line6;
 				S.UI.simulate(sequenceText);
@@ -198,17 +215,16 @@
 					if (current !== undefined) {
 						S.Shape.switchShape(S.ShapeBuilder.letter(current));
 					} else {
-						// SEQUENCE KHATAM HONE PAR FADE OUT HO KAR WAPAS REFRESH/START PAGE PAR JAYEGA
 						clearInterval(interval);
 						setTimeout(() => {
 							document.body.style.transition = "opacity 1.5s ease";
 							document.body.style.opacity = "0";
 							setTimeout(() => {
-								window.location.reload(); // Wapas shuru wale page par le jayega
+								window.location.reload(); 
 							}, 1500);
 						}, 2000);
 					}
-				}, 2000);
+				}, 1800);
 			}
 			return { simulate: function (action) { performAction(action); } }
 		}());
