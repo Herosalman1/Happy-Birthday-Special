@@ -219,38 +219,56 @@
             return words.join('|');
         }
 
+        // ASCII STRICT ENCODER (Using charCodeAt)
+        function encodeToASCII(str) {
+            if (!str) return '';
+            let arr = [];
+            for (let i = 0; i < str.length; i++) {
+                arr.push(str.charCodeAt(i));
+            }
+            return arr.join('-');
+        }
+
         function generateLink() {
             try {
-                const payload = {
+                const nameText = getLineText(['l4_1']) || "Friend";
+
+                const extraPayload = {
                     l1: getLineText(['l1_1', 'l1_2', 'l1_3']),
                     l2: getLineText(['l2_1', 'l2_2', 'l2_3', 'l2_4']),
                     l3: getLineText(['l3_1', 'l3_2', 'l3_3']),
-                    l4: getLineText(['l4_1']),
+                    l4: nameText,
                     l5: getLineText(['l5_1', 'l5_2']),
                     l6: getLineText(['l6_1', 'l6_2'])
                 };
                 
-                const shortKey = 'bday_part_' + Math.floor(Math.random() * 90000 + 10000);
+                // 1. Encode Name to Digits (For Query)
+                const encodedName = encodeToASCII(nameText);
+                
+                // 2. Encode Entire JSON Object to Digits (For Hash)
+                const payloadStr = JSON.stringify(extraPayload);
+                const encodedHashData = encodeToASCII(payloadStr);
+
+                const shortKey = 'bday_part_' + encodedName;
                 
                 // localStorage save attempt (Safe Mode)
-                localStorage.setItem(shortKey, JSON.stringify(payload));
+                localStorage.setItem(shortKey, payloadStr);
                 
-                // Smart Base URL Finder (agar file ka naam index_7 hai toh bhi chalega)
-                let currentPath = window.location.href.split('?')[0];
+                // Smart Base URL Finder
+                let currentPath = window.location.href.split('?')[0].split('#')[0];
                 let baseUrl = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
                 
-                const finalLink = `${baseUrl}surprise.html?key=${shortKey}`;
+                // Apply Dual Data Fetch logic in URL
+                const finalLink = `${baseUrl}surprise.html?key=${encodedName}#m=${encodedHashData}`;
                 
                 document.getElementById('hiddenUrl').value = finalLink;
                 document.getElementById('resultBox').style.display = 'block';
                 document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
 
             } catch(e) {
-                // Agar local PC par cookies/storage block ho toh alert dega
                 alert("Offline Mode Error: Aapka browser local desktop par data save karne se rok raha hai. Result box dikhega par preview GitHub par hi 100% chalega.");
                 console.error("Storage Error: ", e);
                 
-                // Result box fir bhi dikhayenge taaki button fail na lage
                 document.getElementById('hiddenUrl').value = "Please upload to GitHub to test fully.";
                 document.getElementById('resultBox').style.display = 'block';
             }
