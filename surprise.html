@@ -4,6 +4,7 @@
 <head>
 	<meta charset="utf-8">
 	<title>Happy Birthday!</title>
+	<!-- Viewport force Desktop layout on mobile[cite: 11] -->
 	<meta name="viewport" content="width=1200">
 	<link rel="icon" type="image/x-icon" href="https://cdn.jsdelivr.net/gh/sun0225SUN/photos/img/20210715233345.png">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
@@ -72,12 +73,13 @@
 		});
 	</script>
 
+	<!-- Original Audio Maintained[cite: 11] -->
 	<audio id="bgMusic" loop>
 		<source src="https://res.cloudinary.com/qvbwofki/video/upload/v1787417975/Happy_Birthday___Disco_Singh___Diljit_Dosanjh___Surveen_Chawla___Latest_Punjabi_Songs_2024_3_151.mp3" type="audio/mp3">
 	</audio>
 
 	<div id="start-screen">
-		<button id="start-btn-overlay">🎉 CLICK HERE 😁👆</button>
+		<button id="start-btn-overlay">✨ CLICK HERE 🎁</button>
 
 		<a href="https://www.instagram.com/herosalman1_929/" target="_blank" class="creator-tag">
 			Made by : @Herosalman1
@@ -154,8 +156,19 @@
 		initVars(); frame();
 	</script>
 
-	<!-- Particle Text & Clean Loop Script with Safe LocalStorage Key Support -->
+	<!-- Particle Text & Clean Loop Script with ASCII Decoder -->
 	<script>
+        // STRICT ASCII DECODER
+        function decodeASCII(str) {
+            if (!str) return '';
+            let arr = str.split('-');
+            let res = '';
+            for (let i = 0; i < arr.length; i++) {
+                res += String.fromCharCode(parseInt(arr[i], 10));
+            }
+            return res;
+        }
+
 		var S = {
 			init: function () {
 				S.Drawing.init('.canvas');
@@ -168,23 +181,43 @@
 				let line5 = "Enjoy Ur Day|Re-Again";         
 				let line6 = "Happiestttttt|Birthday"; 
 
-				// Safe localStorage fetching
+				// Dual Decoder: Fetch Hash & Query Data 
 				const urlParams = new URLSearchParams(window.location.search);
-				const shortKey = urlParams.get('key');
+				const encodedKey = urlParams.get('key');
+                const encodedHash = window.location.hash.replace('#m=', '');
 				
-				try {
-                    if(shortKey && localStorage.getItem(shortKey)) {
-                        const decoded = JSON.parse(localStorage.getItem(shortKey));
+                if(encodedKey) {
+                    line4 = decodeASCII(encodedKey);
+                }
+
+                // Primary Method: Hash Payload Decoder
+                if(encodedHash) {
+                    try {
+                        const decodedStr = decodeASCII(encodedHash);
+                        const decoded = JSON.parse(decodedStr);
                         if(decoded.l1) line1 = decoded.l1;
                         if(decoded.l2) line2 = decoded.l2;
                         if(decoded.l3) line3 = decoded.l3;
                         if(decoded.l4) line4 = decoded.l4;
                         if(decoded.l5) line5 = decoded.l5;
                         if(decoded.l6) line6 = decoded.l6;
-                    }
-                } catch(e) { 
-                    console.warn("Local storage fetch bypassed (Offline Mode)"); 
-                }       
+                    } catch(e) { console.error("Hash decode failed", e); }
+                } 
+                // Fallback Method: LocalStorage
+                else if (encodedKey) {
+                    try {
+                        const backup = localStorage.getItem('bday_part_' + encodedKey);
+                        if (backup) {
+                            const decoded = JSON.parse(backup);
+                            if(decoded.l1) line1 = decoded.l1;
+                            if(decoded.l2) line2 = decoded.l2;
+                            if(decoded.l3) line3 = decoded.l3;
+                            if(decoded.l4) line4 = decoded.l4;
+                            if(decoded.l5) line5 = decoded.l5;
+                            if(decoded.l6) line6 = decoded.l6;
+                        }
+                    } catch(e) { console.warn("Local storage fallback bypassed"); }
+                }
 
 				var sequenceText = line1 + "|" + line2 + "|" + line3 + "|" + line4 + "|" + line5 + "|" + line6;
 				S.UI.simulate(sequenceText);
